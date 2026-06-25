@@ -1,0 +1,107 @@
+/* login.css - Styling for the Login Page, reusing variables from register.css where possible */
+:root {
+    --clr-orange:        hsl(25, 95%, 55%);
+    --clr-red:           hsl(4,  78%, 48%);
+    --bg-page:           hsl(222, 18%, 7%);
+    --bg-card:           hsl(222, 16%, 12%);
+    --bg-card-header:    hsl(222, 18%, 9%);
+    --bg-input:          hsl(222, 14%, 17%);
+    --txt-primary:       hsl(0,   0%, 94%);
+    --txt-secondary:     hsl(220, 10%, 62%);
+    --border-default:    hsl(220, 14%, 24%);
+    --border-focus:      var(--clr-orange);
+    --shadow-card:       0 20px 60px hsl(222, 40%, 2%, 0.75);
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--txt-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.pizza-navbar {
+    background: hsl(222, 18%, 8%, 0.92);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.brand-icon { font-size: 1.55rem; }
+.brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--clr-orange);
+}
+
+.login-section {
+    flex: 1;
+    padding: 3rem 0;
+}
+
+.login-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.login-card__header {
+    background: var(--bg-card-header);
+    border-bottom: 1px solid var(--border-default);
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.login-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-orange), var(--clr-red));
+    font-size: 2rem; color: #fff;
+    margin-bottom: 1rem;
+}
+
+.login-card__title { font-family: 'Poppins', sans-serif; font-weight: 700; }
+.login-card__subtitle { color: var(--txt-secondary); }
+
+.login-form { padding: 2rem; }
+
+.field-group { margin-bottom: 1.2rem; position: relative; }
+.field-label { font-size: 0.85rem; font-weight: 600; color: var(--txt-secondary); margin-bottom: 0.5rem; display: block; }
+.custom-input {
+    background-color: var(--bg-input) !important;
+    border: 1.5px solid var(--border-default) !important;
+    color: var(--txt-primary) !important;
+    padding: 0.75rem 1rem !important;
+}
+.custom-input:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px hsl(25, 95%, 55%, 0.16) !important;
+}
+
+.password-wrapper { position: relative; }
+.password-toggle-btn {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--txt-secondary);
+}
+
+.btn-login {
+    background: linear-gradient(130deg, var(--clr-orange), var(--clr-red));
+    color: #fff; border: none; font-weight: 600; padding: 0.85rem; border-radius: 8px;
+}
+
+.login-card__footer {
+    background: var(--bg-card-header);
+    border-top: 1px solid var(--border-default);
+    padding: 1.5rem; text-align: center;
+}
+
+.register-link { color: var(--clr-orange); text-decoration: none; font-weight: 600; }
+
+.dashboard-body { background-color: var(--bg-page); color: var(--txt-primary); }
+.dashboard-card { background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border-default); }

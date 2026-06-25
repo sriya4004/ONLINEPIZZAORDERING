@@ -1,0 +1,582 @@
+/* =============================================================================
+   register.css  –  Customer Registration Page
+   Project  : OnlinePizzaOrderingSystem
+   Version  : 1.0
+   Requires : Bootstrap 5.3, Bootstrap Icons 1.11, Google Fonts (Inter / Poppins)
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   0.  CSS Design Tokens (Custom Properties)
+   ----------------------------------------------------------------------------- */
+:root {
+    /* ---- Brand colours ---- */
+    --clr-orange:        hsl(25, 95%, 55%);
+    --clr-orange-dark:   hsl(20, 88%, 42%);
+    --clr-orange-light:  hsl(32, 100%, 70%);
+    --clr-red:           hsl(4,  78%, 48%);
+
+    /* ---- Background layers ---- */
+    --bg-page:           hsl(222, 18%, 7%);
+    --bg-card:           hsl(222, 16%, 12%);
+    --bg-card-header:    hsl(222, 18%, 9%);
+    --bg-input:          hsl(222, 14%, 17%);
+    --bg-input-hover:    hsl(222, 14%, 20%);
+    --bg-input-focus:    hsl(222, 14%, 22%);
+
+    /* ---- Text ---- */
+    --txt-primary:       hsl(0,   0%, 94%);
+    --txt-secondary:     hsl(220, 10%, 62%);
+    --txt-muted:         hsl(220, 10%, 42%);
+
+    /* ---- Borders ---- */
+    --border-default:    hsl(220, 14%, 24%);
+    --border-focus:      var(--clr-orange);
+    --border-error:      hsl(4, 72%, 55%);
+
+    /* ---- Shadows ---- */
+    --shadow-card:       0 20px 60px hsl(222, 40%, 2%, 0.75);
+    --shadow-glow:       0 0 28px hsl(25, 95%, 55%, 0.22);
+    --shadow-btn:        0 8px 28px hsl(25, 95%, 55%, 0.42);
+
+    /* ---- Typography ---- */
+    --font-body:         'Inter', system-ui, sans-serif;
+    --font-display:      'Poppins', system-ui, sans-serif;
+
+    /* ---- Motion ---- */
+    --ease-fast:         0.16s ease;
+    --ease-med:          0.28s ease;
+    --ease-spring:       cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ---- Layout ---- */
+    --radius-sm:         8px;
+    --radius-md:         14px;
+    --radius-lg:         22px;
+    --radius-pill:       999px;
+}
+
+/* -----------------------------------------------------------------------------
+   1.  Global Base
+   ----------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--txt-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Radial warm glow at top */
+    background-image:
+        radial-gradient(ellipse 90% 55% at 50% -15%,
+            hsl(25, 90%, 40%, 0.10) 0%,
+            transparent 65%);
+}
+
+/* -----------------------------------------------------------------------------
+   2.  Navbar
+   ----------------------------------------------------------------------------- */
+.pizza-navbar {
+    background: hsl(222, 18%, 8%, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-default);
+    padding: 0.7rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+/* Animated pizza emoji */
+.brand-icon {
+    font-size: 1.55rem;
+    display: inline-block;
+    animation: floatPizza 3.2s ease-in-out infinite;
+}
+
+@keyframes floatPizza {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%       { transform: translateY(-5px) rotate(4deg); }
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    background: linear-gradient(130deg, var(--clr-orange) 20%, var(--clr-orange-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.01em;
+}
+
+.pizza-navbar .nav-link {
+    color: var(--txt-secondary) !important;
+    font-weight: 500;
+    padding: 0.38rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.pizza-navbar .nav-link:hover {
+    color: var(--txt-primary) !important;
+    background: hsl(222, 14%, 20%);
+}
+
+/* CTA nav link (Login button) */
+.nav-cta {
+    background: linear-gradient(130deg, var(--clr-orange), var(--clr-red)) !important;
+    color: #fff !important;
+    padding: 0.42rem 1.1rem !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 600 !important;
+    transition: transform var(--ease-fast), box-shadow var(--ease-fast) !important;
+}
+.nav-cta:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 18px hsl(25, 95%, 55%, 0.38) !important;
+    background: hsl(222, 14%, 20%) !important; /* override Bootstrap hover bg */
+}
+
+/* -----------------------------------------------------------------------------
+   3.  Registration Section (page body)
+   ----------------------------------------------------------------------------- */
+.registration-section {
+    flex: 1;
+    padding: 3rem 0 5rem;
+}
+
+/* -----------------------------------------------------------------------------
+   4.  Register Card
+   ----------------------------------------------------------------------------- */
+.register-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+
+    /* Card entrance animation */
+    animation: cardIn 0.5s var(--ease-spring) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ---- Card Header ---- */
+.register-card__header {
+    background: linear-gradient(150deg,
+        hsl(25, 80%, 16%) 0%,
+        var(--bg-card-header) 60%);
+    border-bottom: 1px solid var(--border-default);
+    padding: 2.8rem 2.2rem 2.2rem;
+    text-align: center;
+}
+
+/* Icon circle with pulsing glow */
+.register-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-orange), var(--clr-red));
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1.1rem;
+    animation: iconGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes iconGlow {
+    0%, 100% { box-shadow: 0 0 18px hsl(25, 95%, 55%, 0.28); }
+    50%       { box-shadow: 0 0 38px hsl(25, 95%, 55%, 0.58); }
+}
+
+.register-card__title {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    font-weight: 700;
+    color: var(--txt-primary);
+    margin-bottom: 0.45rem;
+    line-height: 1.2;
+}
+
+.register-card__subtitle {
+    color: var(--txt-secondary);
+    font-size: 0.93rem;
+    margin-bottom: 0;
+}
+
+/* ---- Card Footer ---- */
+.register-card__footer {
+    background: hsl(222, 18%, 9%);
+    border-top: 1px solid var(--border-default);
+    padding: 1.3rem 2.2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--txt-secondary);
+}
+
+/* -----------------------------------------------------------------------------
+   5.  Registration Form
+   ----------------------------------------------------------------------------- */
+.register-form {
+    padding: 2rem 2.2rem 1.5rem;
+}
+
+/* ---- Field group wrapper ---- */
+.field-group {
+    margin-bottom: 1.3rem;
+    position: relative;
+}
+
+/* ---- Labels ---- */
+.field-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--txt-secondary);
+    margin-bottom: 0.42rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+/* ---- Inputs & Textarea ---- */
+.custom-input {
+    background-color: var(--bg-input) !important;
+    border: 1.5px solid var(--border-default) !important;
+    color: var(--txt-primary) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 0.72rem 1rem !important;
+    font-size: 0.95rem !important;
+    width: 100%;
+    transition:
+        border-color var(--ease-fast),
+        background-color var(--ease-fast),
+        box-shadow var(--ease-fast) !important;
+}
+
+.custom-input::placeholder { color: var(--txt-muted) !important; }
+
+.custom-input:hover:not(:focus):not(.is-invalid) {
+    background-color: var(--bg-input-hover) !important;
+    border-color: hsl(220, 14%, 34%) !important;
+}
+
+.custom-input:focus {
+    background-color: var(--bg-input-focus) !important;
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px hsl(25, 95%, 55%, 0.16) !important;
+    outline: none !important;
+}
+
+.custom-input.is-invalid {
+    border-color: var(--border-error) !important;
+    box-shadow: 0 0 0 3px hsl(4, 72%, 55%, 0.14) !important;
+    background-image: none !important; /* remove Bootstrap's default icon */
+}
+
+.custom-textarea {
+    resize: vertical;
+    min-height: 88px;
+}
+
+/* ---- Hint text below fields ---- */
+.field-hint {
+    color: var(--txt-muted);
+    font-size: 0.77rem;
+    margin-top: 0.3rem;
+}
+
+/* ---- Validation error message ---- */
+.invalid-feedback {
+    color: hsl(4, 72%, 68%) !important;
+    font-size: 0.82rem !important;
+    margin-top: 0.38rem;
+    display: block;
+}
+
+/* -----------------------------------------------------------------------------
+   6.  Password Field with Visibility Toggle
+   ----------------------------------------------------------------------------- */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .custom-input {
+    padding-right: 3rem !important;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--txt-muted);
+    font-size: 1rem;
+    padding: 0.2rem;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 5;
+    transition: color var(--ease-fast);
+}
+
+.password-toggle-btn:hover { color: var(--clr-orange); }
+
+/* -----------------------------------------------------------------------------
+   7.  Password Strength Indicator
+   ----------------------------------------------------------------------------- */
+.strength-container {
+    margin-top: 0.55rem;
+}
+
+.strength-bar {
+    height: 5px;
+    background: var(--border-default);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0;
+    border-radius: var(--radius-pill);
+    transition: width 0.32s ease, background-color 0.32s ease;
+}
+
+/* States */
+.strength-fill.weak   { width: 33%;  background: hsl(4,  72%, 52%); }
+.strength-fill.medium { width: 66%;  background: hsl(38, 90%, 52%); }
+.strength-fill.strong { width: 100%; background: hsl(138, 55%, 44%); }
+
+.strength-text {
+    font-size: 0.77rem;
+    font-weight: 500;
+    color: var(--txt-muted);
+    display: inline-block;
+    margin-top: 0.28rem;
+}
+
+/* -----------------------------------------------------------------------------
+   8.  Section Divider (between personal info & credentials)
+   ----------------------------------------------------------------------------- */
+.form-section-divider {
+    display: flex;
+    align-items: center;
+    margin: 1.6rem 0 1.3rem;
+    color: var(--txt-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.form-section-divider::before,
+.form-section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-default);
+}
+
+.form-section-divider::before { margin-right: 0.85rem; }
+.form-section-divider::after  { margin-left: 0.85rem;  }
+
+/* -----------------------------------------------------------------------------
+   9.  Terms & Conditions Checkbox
+   ----------------------------------------------------------------------------- */
+.terms-check .form-check-input {
+    background-color: var(--bg-input);
+    border-color: var(--border-default);
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.18em;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.terms-check .form-check-input:checked {
+    background-color: var(--clr-orange);
+    border-color: var(--clr-orange);
+}
+
+.terms-check .form-check-input:focus {
+    box-shadow: 0 0 0 3px hsl(25, 95%, 55%, 0.2);
+}
+
+.terms-check .form-check-label {
+    color: var(--txt-secondary);
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.terms-link {
+    color: var(--clr-orange);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--ease-fast);
+}
+
+.terms-link:hover {
+    color: var(--clr-orange-light);
+    text-decoration: underline;
+}
+
+/* -----------------------------------------------------------------------------
+   10.  Register Submit Button
+   ----------------------------------------------------------------------------- */
+.btn-register {
+    background: linear-gradient(130deg, var(--clr-orange) 0%, var(--clr-red) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.88rem 1.5rem;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform var(--ease-fast),
+        box-shadow var(--ease-fast),
+        opacity var(--ease-fast);
+}
+
+/* Shimmer sweep on hover */
+.btn-register::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        hsl(0, 0%, 100%, 0.14) 50%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.52s ease;
+}
+
+.btn-register:hover:not(:disabled)::after { transform: translateX(100%); }
+
+.btn-register:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-btn);
+}
+
+.btn-register:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-register:disabled {
+    opacity: 0.68;
+    cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------------------------
+   11.  Login Link (in card footer)
+   ----------------------------------------------------------------------------- */
+.login-link {
+    color: var(--clr-orange);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--ease-fast);
+}
+
+.login-link:hover {
+    color: var(--clr-orange-light);
+    text-decoration: underline;
+}
+
+/* -----------------------------------------------------------------------------
+   12.  Bootstrap Alert Overrides (dark theme)
+   ----------------------------------------------------------------------------- */
+.alert-success {
+    background-color: hsl(140, 48%, 10%) !important;
+    border-color:     hsl(140, 55%, 28%) !important;
+    color:            hsl(140, 65%, 70%) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.alert-danger {
+    background-color: hsl(4, 50%, 12%) !important;
+    border-color:     hsl(4, 58%, 32%) !important;
+    color:            hsl(4, 78%, 70%) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.alert .btn-close { filter: invert(1) grayscale(1) brightness(1.8); }
+
+/* -----------------------------------------------------------------------------
+   13.  Site Footer
+   ----------------------------------------------------------------------------- */
+.site-footer {
+    background: hsl(222, 18%, 6%);
+    border-top: 1px solid var(--border-default);
+    padding: 1.2rem 0;
+    font-size: 0.84rem;
+    color: var(--txt-muted);
+    margin-top: auto;
+}
+
+.site-footer strong { color: var(--clr-orange); }
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1);    }
+    14%       { transform: scale(1.28); }
+    28%       { transform: scale(1);    }
+    42%       { transform: scale(1.16); }
+    56%       { transform: scale(1);    }
+}
+
+/* -----------------------------------------------------------------------------
+   14.  Responsive Adjustments
+   ----------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+    .register-card__header {
+        padding: 2rem 1.4rem 1.6rem;
+    }
+
+    .register-form {
+        padding: 1.5rem 1.4rem;
+    }
+
+    .register-card__footer {
+        padding: 1rem 1.4rem;
+    }
+
+    .register-card__title {
+        font-size: 1.6rem;
+    }
+
+    .register-card__icon {
+        width: 62px;
+        height: 62px;
+        font-size: 1.7rem;
+    }
+}
+
+/* -----------------------------------------------------------------------------
+   15.  Custom Scrollbar (Webkit)
+   ----------------------------------------------------------------------------- */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--bg-page); }
+::-webkit-scrollbar-thumb  { background: var(--border-default); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--txt-muted); }

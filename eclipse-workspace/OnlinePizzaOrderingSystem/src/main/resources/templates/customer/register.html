@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+          content="Create your account on PizzaHub and enjoy fast, delicious pizza delivery straight to your door." />
+    <title>Customer Registration – PizzaHub</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous" />
+
+    <!-- Bootstrap Icons 1.11 -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Google Fonts : Inter + Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- Custom Registration Styles -->
+    <link rel="stylesheet" th:href="@{/css/register.css}" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-dark pizza-navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <span class="brand-icon" aria-hidden="true">🍕</span>
+            <span class="brand-name">PizzaHub</span>
+        </a>
+
+        <!-- Mobile toggler -->
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="bi bi-house me-1" aria-hidden="true"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-cta" href="/customer/login">
+                        <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Login
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+     MAIN SECTION
+     ============================================================ -->
+<main class="registration-section" id="main-content">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-11 col-md-9 col-lg-7 col-xl-6">
+
+                <!-- ============================================================
+                     REGISTER CARD
+                     ============================================================ -->
+                <div class="register-card">
+
+                    <!-- Card Header -->
+                    <div class="register-card__header">
+                        <div class="register-card__icon" aria-hidden="true">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h1 class="register-card__title">Create Account</h1>
+                        <p class="register-card__subtitle">
+                            Join PizzaHub and get your first pizza delivered in minutes!
+                        </p>
+                    </div>
+
+                    <!-- --------------------------------------------------------
+                         SUCCESS FLASH MESSAGE  (from RedirectAttributes)
+                         -------------------------------------------------------- -->
+                    <div th:if="${successMessage}"
+                         class="alert alert-success alert-dismissible fade show mx-3 mt-3"
+                         role="alert"
+                         id="successAlert">
+                        <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+                        <span th:text="${successMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close"></button>
+                    </div>
+
+                    <!-- --------------------------------------------------------
+                         GENERAL ERROR MESSAGE  (from Model on unexpected errors)
+                         -------------------------------------------------------- -->
+                    <div th:if="${errorMessage}"
+                         class="alert alert-danger alert-dismissible fade show mx-3 mt-3"
+                         role="alert"
+                         id="generalErrorAlert">
+                        <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+                        <span th:text="${errorMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close"></button>
+                    </div>
+
+                    <!-- --------------------------------------------------------
+                         REGISTRATION FORM
+                         th:object binds to the "customer" model attribute
+                         -------------------------------------------------------- -->
+                    <form th:action="@{/customer/register}"
+                          th:object="${customer}"
+                          method="post"
+                          id="registrationForm"
+                          class="register-form needs-validation"
+                          novalidate
+                          autocomplete="off">
+
+                        <!-- ---- Full Name ---- -->
+                        <div class="field-group">
+                            <label for="customerName" class="field-label">
+                                <i class="bi bi-person me-1" aria-hidden="true"></i>Full Name
+                            </label>
+                            <input type="text"
+                                   id="customerName"
+                                   th:field="*{customerName}"
+                                   th:class="${#fields.hasErrors('customerName')}
+                                             ? 'form-control custom-input is-invalid'
+                                             : 'form-control custom-input'"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   required />
+                            <!-- Server-side validation error -->
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('customerName')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{customerName}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Email Address ---- -->
+                        <div class="field-group">
+                            <label for="email" class="field-label">
+                                <i class="bi bi-envelope me-1" aria-hidden="true"></i>Email Address
+                            </label>
+                            <input type="email"
+                                   id="email"
+                                   th:field="*{email}"
+                                   th:class="${#fields.hasErrors('email')}
+                                             ? 'form-control custom-input is-invalid'
+                                             : 'form-control custom-input'"
+                                   placeholder="you@example.com"
+                                   autocomplete="email"
+                                   required />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{email}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Phone Number ---- -->
+                        <div class="field-group">
+                            <label for="phone" class="field-label">
+                                <i class="bi bi-telephone me-1" aria-hidden="true"></i>Phone Number
+                            </label>
+                            <input type="tel"
+                                   id="phone"
+                                   th:field="*{phone}"
+                                   th:class="${#fields.hasErrors('phone')}
+                                             ? 'form-control custom-input is-invalid'
+                                             : 'form-control custom-input'"
+                                   placeholder="10-digit mobile number"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   required />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{phone}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Delivery Address ---- -->
+                        <div class="field-group">
+                            <label for="address" class="field-label">
+                                <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Delivery Address
+                            </label>
+                            <textarea id="address"
+                                      th:field="*{address}"
+                                      th:class="${#fields.hasErrors('address')}
+                                                ? 'form-control custom-input custom-textarea is-invalid'
+                                                : 'form-control custom-input custom-textarea'"
+                                      placeholder="Enter your full delivery address (house no., street, city, state)"
+                                      rows="3"
+                                      required></textarea>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('address')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{address}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Divider : Account Credentials ---- -->
+                        <div class="form-section-divider">
+                            <span>Account Credentials</span>
+                        </div>
+
+                        <!-- ---- Username ---- -->
+                        <div class="field-group">
+                            <label for="username" class="field-label">
+                                <i class="bi bi-at me-1" aria-hidden="true"></i>Username
+                            </label>
+                            <input type="text"
+                                   id="username"
+                                   th:field="*{username}"
+                                   th:class="${#fields.hasErrors('username')}
+                                             ? 'form-control custom-input is-invalid'
+                                             : 'form-control custom-input'"
+                                   placeholder="Choose a unique username"
+                                   autocomplete="username"
+                                   required />
+                            <div class="field-hint">
+                                Letters, numbers, and underscores only · 4–50 characters
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{username}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Password ---- -->
+                        <div class="field-group">
+                            <label for="password" class="field-label">
+                                <i class="bi bi-lock me-1" aria-hidden="true"></i>Password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password"
+                                       id="password"
+                                       th:field="*{password}"
+                                       th:class="${#fields.hasErrors('password')}
+                                                 ? 'form-control custom-input is-invalid'
+                                                 : 'form-control custom-input'"
+                                       placeholder="Create a strong password"
+                                       autocomplete="new-password"
+                                       required />
+                                <button type="button"
+                                        class="password-toggle-btn"
+                                        id="togglePassword"
+                                        aria-label="Show password">
+                                    <i class="bi bi-eye" id="togglePasswordIcon" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <!-- Password strength bar -->
+                            <div id="strengthContainer" class="strength-container" style="display:none;">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <small class="strength-text" id="strengthText"></small>
+                            </div>
+                            <div class="field-hint">Minimum 8 characters</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
+                                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                <span th:errors="*{password}"></span>
+                            </div>
+                        </div>
+
+                        <!-- ---- Confirm Password (client-side only) ---- -->
+                        <div class="field-group">
+                            <label for="confirmPassword" class="field-label">
+                                <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Confirm Password
+                            </label>
+                            <input type="password"
+                                   id="confirmPassword"
+                                   class="form-control custom-input"
+                                   placeholder="Re-enter your password"
+                                   autocomplete="new-password"
+                                   required />
+                            <div class="invalid-feedback" id="confirmPasswordFeedback">
+                                Passwords do not match.
+                            </div>
+                        </div>
+
+                        <!-- ---- Terms & Conditions ---- -->
+                        <div class="form-check terms-check mb-4">
+                            <input class="form-check-input" type="checkbox"
+                                   id="agreeTerms" required />
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the
+                                <a href="#" class="terms-link">Terms &amp; Conditions</a>
+                                and
+                                <a href="#" class="terms-link">Privacy Policy</a>
+                            </label>
+                            <div class="invalid-feedback">
+                                You must accept the terms before registering.
+                            </div>
+                        </div>
+
+                        <!-- ---- Submit Button ---- -->
+                        <button type="submit"
+                                id="registerBtn"
+                                class="btn btn-register w-100">
+                            <!-- Normal state -->
+                            <span class="btn-label" id="btnLabel">
+                                <i class="bi bi-person-check me-2" aria-hidden="true"></i>
+                                Create My Account
+                            </span>
+                            <!-- Loading state (shown on submit) -->
+                            <span class="btn-loading d-none" id="btnLoading" aria-live="polite">
+                                <span class="spinner-border spinner-border-sm me-2"
+                                      role="status" aria-hidden="true"></span>
+                                Registering…
+                            </span>
+                        </button>
+
+                    </form><!-- /registrationForm -->
+
+                    <!-- Card Footer – link to Login -->
+                    <div class="register-card__footer">
+                        <p class="mb-0">
+                            Already have an account?
+                            <a href="/customer/login" class="login-link" id="loginLink">
+                                Sign in here <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                            </a>
+                        </p>
+                    </div>
+
+                </div><!-- /register-card -->
+            </div><!-- /col -->
+        </div><!-- /row -->
+    </div><!-- /container -->
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container text-center">
+        <p class="mb-0">
+            &copy; 2025 <strong>PizzaHub</strong>.
+            All rights reserved &nbsp;|&nbsp; Made with
+            <span class="heart" aria-label="love">❤️</span>
+            for pizza lovers everywhere.
+        </p>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmFEoFfT1eMz8TUXXv0LxczRerQb"
+        crossorigin="anonymous"></script>
+
+<!-- Custom Registration JavaScript -->
+<script th:src="@{/js/register.js}"></script>
+
+</body>
+</html>
